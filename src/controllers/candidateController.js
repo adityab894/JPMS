@@ -1,11 +1,9 @@
 const Candidate = require('../models/Candidate');
 
-// Create a new candidate
 async function createCandidate(req, res) {
   try {
     const { name, email, preferred_industries, preferred_roles, preferred_skills, location, experience_level, job_type } = req.body;
 
-    // Validate required fields
     if (!name || !email) {
       return res.status(400).json({
         success: false,
@@ -13,7 +11,6 @@ async function createCandidate(req, res) {
       });
     }
 
-    // Check if email already exists
     const existingCandidate = await Candidate.findByEmail(email);
     if (existingCandidate) {
       return res.status(409).json({
@@ -22,7 +19,6 @@ async function createCandidate(req, res) {
       });
     }
 
-    // Create candidate
     const candidate = await Candidate.create({
       name,
       email,
@@ -47,7 +43,6 @@ async function createCandidate(req, res) {
   }
 }
 
-// Get all candidates
 async function getAllCandidates(req, res) {
   try {
     const candidates = await Candidate.findAll();

@@ -2,9 +2,6 @@ const MatchService = require('../services/matchService');
 
 const matchService = new MatchService();
 
-/**
- * Get job matches for a candidate
- */
 async function getMatches(req, res) {
   try {
     const candidateId = parseInt(req.params.candidateId);
@@ -39,9 +36,6 @@ async function getMatches(req, res) {
   }
 }
 
-/**
- * Get top N matches for a candidate
- */
 async function getTopMatches(req, res) {
   try {
     const candidateId = parseInt(req.params.candidateId);
@@ -77,9 +71,6 @@ async function getTopMatches(req, res) {
   }
 }
 
-/**
- * Get matches above a minimum score
- */
 async function getMatchesAboveScore(req, res) {
   try {
     const candidateId = parseInt(req.params.candidateId);
@@ -115,13 +106,9 @@ async function getMatchesAboveScore(req, res) {
   }
 }
 
-/**
- * Admin view - get all candidates with their top matches
- */
 async function getAllCandidatesWithMatches(req, res) {
   try {
     const limit = parseInt(req.query.limit) || 5;
-
     const result = await matchService.getAllCandidatesWithMatches({ limit });
 
     res.status(200).json({
@@ -137,9 +124,6 @@ async function getAllCandidatesWithMatches(req, res) {
   }
 }
 
-/**
- * Get match statistics
- */
 async function getMatchStats(req, res) {
   try {
     const stats = await matchService.getMatchStats();
