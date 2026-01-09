@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JPMS - Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🎯 Job Preference Matching System</h1>
+                <p class="subtitle">Admin Dashboard</p>
+            </div>
+            <div class="stats-bar" id="statsBar">
+                <div class="stat-item">
+                    <span class="stat-label">Candidates</span>
+                    <span class="stat-value" id="totalCandidates">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Jobs</span>
+                    <span class="stat-value" id="totalJobs">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Avg Matches</span>
+                    <span class="stat-value" id="avgMatches">-</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar - Candidate List -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Candidates</h2>
+                    <button class="btn-refresh" onclick="loadCandidates()">↻</button>
+                </div>
+                <div class="candidate-list" id="candidateList">
+                    <div class="loading">Loading candidates...</div>
+                </div>
+            </aside>
+
+            <!-- Content Area - Matched Jobs -->
+            <section class="content">
+                <div class="content-header">
+                    <h2 id="contentTitle">Select a Candidate</h2>
+                    <div class="filter-controls">
+                        <label>
+                            Min Score:
+                            <input type="number" id="minScore" min="0" max="100" value="0" onchange="applyFilter()">
+                        </label>
+                        <label>
+                            Limit:
+                            <select id="limitSelect" onchange="applyFilter()">
+                                <option value="5">Top 5</option>
+                                <option value="10" selected>Top 10</option>
+                                <option value="20">Top 20</option>
+                                <option value="all">All</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Candidate Details -->
+                <div class="candidate-details" id="candidateDetails" style="display: none;">
+                    <div class="detail-card">
+                        <h3>Preferences</h3>
+                        <div class="preferences-grid">
+                            <div class="pref-item">
+                                <strong>Industries:</strong>
+                                <span id="prefIndustries">-</span>
+                            </div>
+                            <div class="pref-item">
+                                <strong>Roles:</strong>
+                                <span id="prefRoles">-</span>
+                            </div>
+                            <div class="pref-item">
+                                <strong>Skills:</strong>
+                                <span id="prefSkills">-</span>
+                            </div>
+                            <div class="pref-item">
+                                <strong>Location:</strong>
+                                <span id="prefLocation">-</span>
+                            </div>
+                            <div class="pref-item">
+                                <strong>Experience:</strong>
+                                <span id="prefExperience">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Matched Jobs -->
+                <div class="jobs-container" id="jobsContainer">
+                    <div class="empty-state">
+                        <p>👈 Select a candidate to view matched jobs</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

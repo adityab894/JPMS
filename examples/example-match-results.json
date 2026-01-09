@@ -1,0 +1,87 @@
+[
+  {
+    "job_id": 4,
+    "job_title": "Senior Full Stack Developer",
+    "company_name": "TechCorp Solutions",
+    "total_score": 90,
+    "breakdown": {
+      "skills_score": 40,
+      "role_score": 25,
+      "industry_score": 15,
+      "location_score": 10,
+      "experience_score": 0
+    },
+    "matched_skills": [
+      "JavaScript",
+      "React",
+      "Node.js",
+      "PostgreSQL"
+    ],
+    "job_details": {
+      "location": "San Francisco, CA",
+      "job_type": "Full-time",
+      "experience_level": "Senior",
+      "required_skills": [
+        "JavaScript",
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "AWS"
+      ]
+    }
+  },
+  {
+    "job_id": 7,
+    "job_title": "Frontend Developer",
+    "company_name": "Creative Digital Agency",
+    "total_score": 65,
+    "breakdown": {
+      "skills_score": 27,
+      "role_score": 25,
+      "industry_score": 15,
+      "location_score": 0,
+      "experience_score": 5
+    },
+    "matched_skills": [
+      "React",
+      "JavaScript"
+    ],
+    "job_details": {
+      "location": "New York, NY",
+      "job_type": "Full-time",
+      "experience_level": "Mid",
+      "required_skills": [
+        "React",
+        "TypeScript",
+        "CSS",
+        "HTML",
+        "JavaScript"
+      ]
+    }
+  },
+  {
+    "job_id": 11,
+    "job_title": "Backend Developer",
+    "company_name": "FinTech Solutions",
+    "total_score": 30,
+    "breakdown": {
+      "skills_score": 0,
+      "role_score": 0,
+      "industry_score": 15,
+      "location_score": 0,
+      "experience_score": 5
+    },
+    "matched_skills": [],
+    "job_details": {
+      "location": "Boston, MA",
+      "job_type": "Full-time",
+      "experience_level": "Mid",
+      "required_skills": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "Microservices"
+      ]
+    }
+  }
+]
